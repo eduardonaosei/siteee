@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: #0d0d1a;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+}
+
+/* Fundo animado */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(99, 51, 255, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 200, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(255, 51, 153, 0.1) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes bgPulse {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
+}
+
+/* Grid sutil no fundo */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Títulos */
+h1 {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 1.4rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+h2 {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    max-width: 340px;
+    line-height: 1.6;
+}
+
+/* ── Card do formulário ── */
+.card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    backdrop-filter: blur(10px);
+    min-width: 320px;
+}
+
+.card-title {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.card label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+/* Inputs e select com o mesmo estilo */
+.card input[type="text"],
+.card input[type="number"],
+.card select {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+}
+
+.card input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.card input:focus,
+.card select:focus {
+    border-color: rgba(99, 51, 255, 0.7);
+    box-shadow: 0 0 15px rgba(99, 51, 255, 0.3);
+}
+
+/* Opções do select */
+.card select option {
+    background: #0bdb50;
+    color: #fff;
+}
+
+/* Divisor */
+.card hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 0.3rem;
+}
+
+/* Links e forms */
+a {
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+}
+
+form {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Botão base ── */
+.btn {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    border-radius: 0.6rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    color: #fff;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 160%;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* ── Botão SENAI ── */
+.btn-senai {
+    background: linear-gradient(135deg, #6333ff, #00c8ff);
+    box-shadow: 0 0 20px rgba(99, 51, 255, 0.5), 0 4px 15px rgba(0,0,0,0.3);
+    animation: floatA 3s ease-in-out infinite;
+}
+
+.btn-senai:hover {
+    box-shadow: 0 0 35px rgba(99, 51, 255, 0.8), 0 0 60px rgba(0,200,255,0.3), 0 4px 20px rgba(0,0,0,0.4);
+    transform: translateY(-3px) scale(1.03);
+}
+
+.glow-on-hover {
+  position: relative;
+  z-index: 0;
+  padding: 16px 52px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #fff;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+/* borda arco-íris */
+.glow-on-hover::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  background: conic-gradient(
+    from 0deg,
+    #ff0000, #ff7700, #ffff00,
+    #00ff00, #00ffff, #0000ff,
+    #ff00ff, #ff0000
+  );
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* fundo escuro interno */
+.glow-on-hover::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 7px;
+  background: #141418;
+  z-index: -1;
+}
+
+.glow-on-hover:hover::before {
+  opacity: 1;
+  animation: girar 3s linear infinite;
+}
+
+.glow-on-hover:hover {
+  transform: translateY(-2px);
+  filter:
+    drop-shadow(0 0 8px rgba(140, 80, 255, 0.7))
+    drop-shadow(0 0 20px rgba(80, 180, 255, 0.4));
+}
+
+.glow-on-hover:active { transform: scale(0.97); }
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Botão Google ── */
+.btn-google {
+    background: linear-gradient(135deg, #ff3399, #ff7733);
+    box-shadow: 0 0 20px rgba(255, 51, 153, 0.5), 0 4px 15px rgba(0,0,0,0.3);
+    animation: floatB 3s ease-in-out infinite;
+}
+
+.btn-google:hover {
+    box-shadow: 0 0 35px rgba(255,51,153,0.8), 0 0 60px rgba(255,119,51,0.3), 0 4px 20px rgba(0,0,0,0.4);
+    transform: translateY(-3px) scale(1.03);
+}
+
+@keyframes floatA {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-6px); }
+}
+
+@keyframes floatB {
+    0%, 100% { transform: translateY(-6px); }
+    50%       { transform: translateY(0px); }
+}
+button {
+    background: #0983e7;
+   
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn, .btn-senai, .btn-google, body::before { animation: none; }
+    .btn::before { display: none; }
+}
